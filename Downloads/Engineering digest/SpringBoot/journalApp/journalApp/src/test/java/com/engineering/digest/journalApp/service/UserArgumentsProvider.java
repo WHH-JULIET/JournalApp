@@ -1,0 +1,19 @@
+package com.engineering.digest.journalApp.service;
+
+import com.engineering.digest.journalApp.Entity.User;
+import org.junit.jupiter.api.extension.ExtensionContext;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.ArgumentsProvider;
+import org.junit.jupiter.params.provider.ArgumentsSource;
+
+import java.util.stream.Stream;
+
+public class UserArgumentsProvider implements ArgumentsProvider {
+    @Override
+    public Stream<? extends Arguments> provideArguments(ExtensionContext context) throws Exception {
+        return Stream.of(
+                Arguments.of(User.builder().userName("ededede").password("shyam").build()), // Added .build()
+                Arguments.of(User.builder().userName("ededed").password("").build())  // Added .build()
+        );
+    }
+}
